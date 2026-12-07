@@ -12,4 +12,4 @@ Nastavte `plugin.version` v `install-config.yml` a vytvořte tag se stejnou verz
 
 ## Omezení
 
-Geometrie navázané desky se nenačítá průběžně, ale při opětovném otevření PythonPartu. Vytvoření nové vztažné plochy nahrazuje předchozí plochu novým prvkem s novým UUID; přímé vazby na předchozí plochu se nepřenášejí. Funkčnost balíčku na jiné instalaci ALLPLANu je nutné ověřit.
+Geometrie navázané desky se nenačítá průběžně, ale při opětovném otevření PythonPartu. Vytvoření nové vztažné plochy nahrazuje předchozí plochu novým prvkem s novým UUID; přímé vazby na předchozí plochu se nepřenášejí. 
