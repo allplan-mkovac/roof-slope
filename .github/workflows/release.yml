@@ -1,0 +1,40 @@
+name: Create ALLEP release draft
+
+on:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check release version
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path install-config.yml -Pattern '^\s+version:\s*(\S+)\s*$').Matches.Groups[1].Value
+          if ($version -ne $env:GITHUB_REF_NAME) {
+            throw "Tag $env:GITHUB_REF_NAME must match plugin version $version"
+          }
+
+      - name: Create ALLEP file
+        uses: vimtor/action-zip@v1.1
+        with:
+          files: Library/ PythonPartsScripts/ install-config.yml requirements.in
+          recursive: false
+          dest: RoofSlope.allep
+
+      - name: Create release draft
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" `
+            --title="$env:GITHUB_REF_NAME" `
+            --draft `
+            RoofSlope.allep

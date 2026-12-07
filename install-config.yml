@@ -1,0 +1,10 @@
+plugin:
+  name: Roof slope
+  UUID: ef9c2dc7-15dc-4bed-971e-a588dbc7860e
+  version: 0.1.0
+  developer: allplan-cz
+  default-language: en
+  min-allplan-version: 2027
+
+installation:
+  target-location: STD
