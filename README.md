@@ -4,7 +4,7 @@ Experimentální PythonPart pro ALLPLAN 2027 navrhuje rovinné spádování ploc
 
 ## Instalace
 
-Stáhněte soubor `RoofSlope.allep` z vydání a přetáhněte jej do ALLPLANu. Balíček se instaluje do kancelářských dat **STD** a vyžaduje balíčky NumPy a Shapely; instalátor je nainstaluje podle `requirements.in`. PythonPart najdete v knihovně `allplan-cz-roofslope`.
+Stáhněte soubor `RoofSlope.allep` z vydání a přetáhněte jej do ALLPLANu. Balíček se instaluje do kancelářských dat **STD** a vyžaduje balíčky NumPy a Shapely; instalátor je nainstaluje podle `requirements.in`. PythonPart najdete v knihovně `allplan-cz\roofslope`.
 
 ## Vydání
 

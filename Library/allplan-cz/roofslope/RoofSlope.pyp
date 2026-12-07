@@ -2,7 +2,7 @@
 <Element xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://pythonparts.allplan.com/2027/schemas/PythonPart.xsd">
   <Script>
-    <Name>allplan_cz_roofslope\RoofSlope.py</Name>
+    <Name>allplan-cz\roofslope\RoofSlope.py</Name>
     <Title>Spádování střechy – test</Title>
     <Version>1.0</Version>
   </Script>
