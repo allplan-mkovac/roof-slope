@@ -8,7 +8,7 @@ Stáhněte soubor `RoofSlope.allep` z vydání a přetáhněte jej do ALLPLANu. 
 
 ## Vydání
 
-Nastavte `plugin.version` v `install-config.yml` a vytvořte tag se stejnou verzí, například `0.1.0`. GitHub Actions sestaví ALLEP a vytvoří koncept vydání. Vydání je nutné zkontrolovat a ručně publikovat.
+Nastavte `plugin.version` v `install-config.yml` a vytvořte tag se stejnou verzí, například `1.0.0`. GitHub Actions sestaví ALLEP a vytvoří koncept vydání. Vydání je nutné zkontrolovat a ručně publikovat.
 
 ## Omezení
 
