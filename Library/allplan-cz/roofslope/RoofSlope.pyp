@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Element xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://pythonparts.allplan.com/2027/schemas/PythonPart.xsd">
+  <LanguageFile>RoofSlope</LanguageFile>
   <Script>
     <Name>allplan-cz\roofslope\RoofSlope.py</Name>
-    <Title>Spádování střechy – test</Title>
-    <Version>1.0</Version>
+    <Title></Title>
+    <TextId>1001</TextId>
+    <Version>1.1</Version>
   </Script>
   <Constants>
     <Constant>
@@ -50,11 +52,13 @@
   </Constants>
   <Page>
     <Name>Page1</Name>
-    <Text>Spádování</Text>
+    <Text></Text>
+    <TextId>1010</TextId>
     <Parameters>
       <Parameter>
         <Name>AutoCalculate</Name>
-        <Text>Automaticky počítat spády</Text>
+        <Text></Text>
+        <TextId>1011</TextId>
         <Value>True</Value>
         <ValueType>CheckBox</ValueType>
       </Parameter>
@@ -66,7 +70,8 @@
         <Parameters>
           <Parameter>
             <Name>Calculate</Name>
-            <Text>Vypočítat spády</Text>
+            <Text></Text>
+            <TextId>1012</TextId>
             <EventId>EVENT_CALCULATE</EventId>
             <ValueType>Button</ValueType>
           </Parameter>
@@ -74,43 +79,50 @@
       </Parameter>
       <Parameter>
         <Name>Slope</Name>
-        <Text>Spád [%]</Text>
+        <Text></Text>
+        <TextId>1013</TextId>
         <Value>2</Value>
         <ValueType>Double</ValueType>
       </Parameter>
       <Parameter>
         <Name>DrainWidth</Name>
-        <Text>Vpust šířka</Text>
+        <Text></Text>
+        <TextId>1014</TextId>
         <Value>100</Value>
         <ValueType>Length</ValueType>
       </Parameter>
       <Parameter>
         <Name>DrainHeight</Name>
-        <Text>Vpust délka</Text>
+        <Text></Text>
+        <TextId>1015</TextId>
         <Value>100</Value>
         <ValueType>Length</ValueType>
       </Parameter>
       <Parameter>
         <Name>DrainAngle</Name>
-        <Text>Natočení vpustí</Text>
+        <Text></Text>
+        <TextId>1016</TextId>
         <Value>0</Value>
         <ValueType>Angle</ValueType>
       </Parameter>
       <Parameter>
         <Name>DrainZ</Name>
-        <Text>Výška vpusti Z</Text>
+        <Text></Text>
+        <TextId>1017</TextId>
         <Value>0</Value>
         <ValueType>Length</ValueType>
       </Parameter>
       <Parameter>
         <Name>MinThickness</Name>
-        <Text>Min. tloušťka u vpusti</Text>
+        <Text></Text>
+        <TextId>1018</TextId>
         <Value>20</Value>
         <ValueType>Length</ValueType>
       </Parameter>
       <Parameter>
         <Name>PlaneName</Name>
-        <Text>Název vztažné roviny</Text>
+        <Text></Text>
+        <TextId>1019</TextId>
         <Value>Spádování střechy</Value>
         <ValueType>String</ValueType>
       </Parameter>
@@ -122,7 +134,8 @@
         <Parameters>
           <Parameter>
             <Name>PublishPlane</Name>
-            <Text>Vytvořit podklad pro model rovin</Text>
+            <Text></Text>
+            <TextId>1020</TextId>
             <EventId>EVENT_PUBLISH_PLANE</EventId>
             <ValueType>Button</ValueType>
           </Parameter>
@@ -130,26 +143,30 @@
       </Parameter>
       <Parameter>
         <Name>ActiveObstacle</Name>
-        <Text>Aktivní prvek</Text>
+        <Text></Text>
+        <TextId>1021</TextId>
         <Value>-</Value>
         <ValueType>StringComboBox</ValueType>
         <ValueList>-|Obrys</ValueList>
       </Parameter>
       <Parameter>
         <Name>SelDrainWidth</Name>
-        <Text>Vybraná vpust – šířka</Text>
+        <Text></Text>
+        <TextId>1022</TextId>
         <Value>300</Value>
         <ValueType>Length</ValueType>
       </Parameter>
       <Parameter>
         <Name>SelDrainHeight</Name>
-        <Text>Vybraná vpust – výška</Text>
+        <Text></Text>
+        <TextId>1023</TextId>
         <Value>300</Value>
         <ValueType>Length</ValueType>
       </Parameter>
       <Parameter>
         <Name>SelDrainZ</Name>
-        <Text>Vybraná vpust – Z</Text>
+        <Text></Text>
+        <TextId>1024</TextId>
         <Value>0</Value>
         <ValueType>Length</ValueType>
       </Parameter>
@@ -160,25 +177,29 @@
         <Parameters>
           <Parameter>
             <Name>ImportSlab</Name>
-            <Text>Převzít desku</Text>
+            <Text></Text>
+            <TextId>1025</TextId>
             <EventId>EVENT_IMPORT_SLAB</EventId>
             <ValueType>Button</ValueType>
           </Parameter>
           <Parameter>
             <Name>UnlinkSlab</Name>
-            <Text>Zrušit vazbu na desku</Text>
+            <Text></Text>
+            <TextId>1026</TextId>
             <EventId>EVENT_UNLINK_SLAB</EventId>
             <ValueType>Button</ValueType>
           </Parameter>
           <Parameter>
             <Name>AddDrain</Name>
-            <Text>Vložit vpust</Text>
+            <Text></Text>
+            <TextId>1027</TextId>
             <EventId>EVENT_ADD_DRAIN</EventId>
             <ValueType>Button</ValueType>
           </Parameter>
           <Parameter>
             <Name>NewOutline</Name>
-            <Text>Nový obrys</Text>
+            <Text></Text>
+            <TextId>1028</TextId>
             <EventId>EVENT_NEW_OUTLINE</EventId>
             <Enable>not SlabLinked</Enable>
             <ValueType>Button</ValueType>
@@ -192,14 +213,16 @@
         <Parameters>
           <Parameter>
             <Name>AddObstacle</Name>
-            <Text>Přidat překážku</Text>
+            <Text></Text>
+            <TextId>1029</TextId>
             <EventId>EVENT_ADD_OBSTACLE</EventId>
             <Enable>not SlabLinked</Enable>
             <ValueType>Button</ValueType>
           </Parameter>
           <Parameter>
             <Name>DelObstacle</Name>
-            <Text>Smazat překážku</Text>
+            <Text></Text>
+            <TextId>1030</TextId>
             <EventId>EVENT_DEL_OBSTACLE</EventId>
             <Enable>not SlabLinked</Enable>
             <ValueType>Button</ValueType>
@@ -210,42 +233,47 @@
   </Page>
   <Page>
     <Name>Page2</Name>
-    <Text>Vzhled náhledu</Text>
+    <Text></Text>
+    <TextId>1031</TextId>
     <Parameters>
-      <Parameter><Name>OutlinePen</Name><Text>Obrys – tloušťka</Text><Value>1</Value><ValueType>Pen</ValueType></Parameter>
-      <Parameter><Name>OutlineStroke</Name><Text>Obrys – typ čáry</Text><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
-      <Parameter><Name>OutlineColor</Name><Text>Obrys – barva</Text><Value>1</Value><ValueType>Color</ValueType></Parameter>
-      <Parameter><Name>ObstaclePen</Name><Text>Překážky – tloušťka</Text><Value>1</Value><ValueType>Pen</ValueType></Parameter>
-      <Parameter><Name>ObstacleStroke</Name><Text>Překážky – typ čáry</Text><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
-      <Parameter><Name>ObstacleColor</Name><Text>Překážky – barva</Text><Value>1</Value><ValueType>Color</ValueType></Parameter>
-      <Parameter><Name>SelectedPen</Name><Text>Aktivní prvek – tloušťka</Text><Value>1</Value><ValueType>Pen</ValueType></Parameter>
-      <Parameter><Name>SelectedStroke</Name><Text>Aktivní prvek – typ čáry</Text><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
-      <Parameter><Name>SelectedColor</Name><Text>Aktivní prvek – barva</Text><Value>3</Value><ValueType>Color</ValueType></Parameter>
-      <Parameter><Name>DrainPen</Name><Text>Vpusti – tloušťka</Text><Value>1</Value><ValueType>Pen</ValueType></Parameter>
-      <Parameter><Name>DrainStroke</Name><Text>Vpusti – typ čáry</Text><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
-      <Parameter><Name>DrainColor</Name><Text>Vpusti – barva</Text><Value>2</Value><ValueType>Color</ValueType></Parameter>
+      <Parameter><Name>OutlinePen</Name><Text></Text><TextId>1032</TextId><Value>1</Value><ValueType>Pen</ValueType></Parameter>
+      <Parameter><Name>OutlineStroke</Name><Text></Text><TextId>1033</TextId><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
+      <Parameter><Name>OutlineColor</Name><Text></Text><TextId>1034</TextId><Value>1</Value><ValueType>Color</ValueType></Parameter>
+      <Parameter><Name>ObstaclePen</Name><Text></Text><TextId>1035</TextId><Value>1</Value><ValueType>Pen</ValueType></Parameter>
+      <Parameter><Name>ObstacleStroke</Name><Text></Text><TextId>1036</TextId><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
+      <Parameter><Name>ObstacleColor</Name><Text></Text><TextId>1037</TextId><Value>1</Value><ValueType>Color</ValueType></Parameter>
+      <Parameter><Name>SelectedPen</Name><Text></Text><TextId>1038</TextId><Value>1</Value><ValueType>Pen</ValueType></Parameter>
+      <Parameter><Name>SelectedStroke</Name><Text></Text><TextId>1039</TextId><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
+      <Parameter><Name>SelectedColor</Name><Text></Text><TextId>1040</TextId><Value>3</Value><ValueType>Color</ValueType></Parameter>
+      <Parameter><Name>DrainPen</Name><Text></Text><TextId>1041</TextId><Value>1</Value><ValueType>Pen</ValueType></Parameter>
+      <Parameter><Name>DrainStroke</Name><Text></Text><TextId>1042</TextId><Value>1</Value><ValueType>Stroke</ValueType></Parameter>
+      <Parameter><Name>DrainColor</Name><Text></Text><TextId>1043</TextId><Value>2</Value><ValueType>Color</ValueType></Parameter>
       <Parameter>
         <Name>MarkArrowExp</Name>
-        <Text>Šipka značky sklonu</Text>
+        <Text></Text>
+        <TextId>1044</TextId>
         <ValueType>Expander</ValueType>
         <Parameters>
           <Parameter>
             <Name>MarkArrowLength</Name>
-            <Text>Délka šipky</Text>
+            <Text></Text>
+            <TextId>1045</TextId>
             <Value>1000</Value>
             <ValueType>Length</ValueType>
             <MinValue>1</MinValue>
           </Parameter>
           <Parameter>
             <Name>MarkArrowHeadLength</Name>
-            <Text>Délka hrotu</Text>
+            <Text></Text>
+            <TextId>1046</TextId>
             <Value>125</Value>
             <ValueType>Length</ValueType>
             <MinValue>1</MinValue>
           </Parameter>
           <Parameter>
             <Name>MarkArrowHeadWidth</Name>
-            <Text>Šířka hrotu</Text>
+            <Text></Text>
+            <TextId>1047</TextId>
             <Value>125</Value>
             <ValueType>Length</ValueType>
             <MinValue>1</MinValue>
@@ -254,7 +282,8 @@
       </Parameter>
       <Parameter>
         <Name>TextExp</Name>
-        <Text>Text značky sklonu</Text>
+        <Text></Text>
+        <TextId>1048</TextId>
         <ValueType>Expander</ValueType>
         <Parameters>
           <Parameter>

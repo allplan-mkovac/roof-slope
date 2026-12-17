@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<Element>
+  <StringTable>ALLPLAN PythonParts string table</StringTable>
+  <Item><TextId>1001</TextId><Text>Roof slope</Text></Item>
+  <Item><TextId>1010</TextId><Text>Slope</Text></Item>
+  <Item><TextId>1011</TextId><Text>Calculate slopes automatically</Text></Item>
+  <Item><TextId>1012</TextId><Text>Calculate slopes</Text></Item>
+  <Item><TextId>1013</TextId><Text>Slope [%]</Text></Item>
+  <Item><TextId>1014</TextId><Text>Drain width</Text></Item>
+  <Item><TextId>1015</TextId><Text>Drain length</Text></Item>
+  <Item><TextId>1016</TextId><Text>Drain rotation</Text></Item>
+  <Item><TextId>1017</TextId><Text>Drain height Z</Text></Item>
+  <Item><TextId>1018</TextId><Text>Minimum thickness at drain</Text></Item>
+  <Item><TextId>1019</TextId><Text>Reference plane name</Text></Item>
+  <Item><TextId>1020</TextId><Text>Create reference plane model</Text></Item>
+  <Item><TextId>1021</TextId><Text>Active element</Text></Item>
+  <Item><TextId>1022</TextId><Text>Selected drain - width</Text></Item>
+  <Item><TextId>1023</TextId><Text>Selected drain - length</Text></Item>
+  <Item><TextId>1024</TextId><Text>Selected drain - Z</Text></Item>
+  <Item><TextId>1025</TextId><Text>Take over slab</Text></Item>
+  <Item><TextId>1026</TextId><Text>Remove slab link</Text></Item>
+  <Item><TextId>1027</TextId><Text>Add drain</Text></Item>
+  <Item><TextId>1028</TextId><Text>New outline</Text></Item>
+  <Item><TextId>1029</TextId><Text>Add obstacle</Text></Item>
+  <Item><TextId>1030</TextId><Text>Delete obstacle</Text></Item>
+  <Item><TextId>1031</TextId><Text>Preview appearance</Text></Item>
+  <Item><TextId>2001</TextId><Text>None</Text></Item>
+  <Item><TextId>2002</TextId><Text>Outline</Text></Item>
+  <Item><TextId>2003</TextId><Text>Obstacle</Text></Item>
+  <Item><TextId>2004</TextId><Text>Drain</Text></Item>
+  <Item><TextId>2005</TextId><Text>Place drain (ESC = finish)</Text></Item>
+  <Item><TextId>2006</TextId><Text>Select slab to take over the outline</Text></Item>
+  <Item><TextId>2007</TextId><Text>The slab could not be taken over.</Text></Item>
+  <Item><TextId>2008</TextId><Text>The slab was taken over, but handles could not be refreshed immediately.</Text></Item>
+  <Item><TextId>2009</TextId><Text>The slab was taken over, but the palette could not be refreshed immediately.</Text></Item>
+  <Item><TextId>2010</TextId><Text>Enter the roof outline.</Text></Item>
+  <Item><TextId>2011</TextId><Text>Create the roof slope reference plane? The previous assigned local plane will be deleted.</Text></Item>
+  <Item><TextId>2012</TextId><Text>Reference plane could not be created.</Text></Item>
+  <Item><TextId>2013</TextId><Text>Slopes could not be calculated.</Text></Item>
+  <Item><TextId>2014</TextId><Text>Missing libraries:</Text></Item>
+  <Item><TextId>2015</TextId><Text>The selected slab is not available.</Text></Item>
+  <Item><TextId>2016</TextId><Text>This slab geometry cannot be taken over as a linear solid.</Text></Item>
+  <Item><TextId>2017</TextId><Text>The slab has no valid 3D geometry.</Text></Item>
+  <Item><TextId>2018</TextId><Text>Slab edges could not be read.</Text></Item>
+  <Item><TextId>2019</TextId><Text>The slab must have one horizontal bottom face.</Text></Item>
+  <Item><TextId>2020</TextId><Text>The slab outline or openings do not form closed polygons.</Text></Item>
+  <Item><TextId>2021</TextId><Text>The slab outline or openings contain unsupported nested or separate parts.</Text></Item>
+  <Item><TextId>2022</TextId><Text>The linked slab cannot be updated.</Text></Item>
+  <Item><TextId>2023</TextId><Text>The existing outline and obstacles remain unchanged.</Text></Item>
+  <Item><TextId>2024</TextId><Text>Some drains are outside the roof or inside an obstacle</Text></Item>
+  <Item><TextId>2025</TextId><Text>Insert drain</Text></Item>
+  <Item><TextId>2026</TextId><Text>Calculate roof slopes</Text></Item>
+  <Item><TextId>2027</TextId><Text>Reference plane could not be created.</Text></Item>
+  <Item><TextId>2028</TextId><Text>The previous plane could not be deleted; the new plane was not created.</Text></Item>
+  <Item><TextId>2029</TextId><Text>The previous plane was deleted, but the new plane could not be created:</Text></Item>
+  <Item><TextId>2030</TextId><Text>The new plane was created, but ALLPLAN did not confirm it is available.</Text></Item>
+  <Item><TextId>2031</TextId><Text>Slope mark: drag to move</Text></Item>
+  <Item><TextId>2032</TextId><Text>Drain: drag to move, Shift+click deletes</Text></Item>
+  <Item><TextId>2033</TextId><Text>Obstacle: drag to move, Shift+click deletes</Text></Item>
+  <Item><TextId>2034</TextId><Text>Vertex: drag to move, Shift+click deletes</Text></Item>
+  <Item><TextId>2035</TextId><Text>Edge: drag to split the edge</Text></Item>
+  <Item><TextId>1032</TextId><Text>Outline - line width</Text></Item>
+  <Item><TextId>1033</TextId><Text>Outline - line type</Text></Item>
+  <Item><TextId>1034</TextId><Text>Outline - color</Text></Item>
+  <Item><TextId>1035</TextId><Text>Obstacles - line width</Text></Item>
+  <Item><TextId>1036</TextId><Text>Obstacles - line type</Text></Item>
+  <Item><TextId>1037</TextId><Text>Obstacles - color</Text></Item>
+  <Item><TextId>1038</TextId><Text>Active element - line width</Text></Item>
+  <Item><TextId>1039</TextId><Text>Active element - line type</Text></Item>
+  <Item><TextId>1040</TextId><Text>Active element - color</Text></Item>
+  <Item><TextId>1041</TextId><Text>Drains - line width</Text></Item>
+  <Item><TextId>1042</TextId><Text>Drains - line type</Text></Item>
+  <Item><TextId>1043</TextId><Text>Drains - color</Text></Item>
+  <Item><TextId>1044</TextId><Text>Slope mark arrow</Text></Item>
+  <Item><TextId>1045</TextId><Text>Arrow length</Text></Item>
+  <Item><TextId>1046</TextId><Text>Arrowhead length</Text></Item>
+  <Item><TextId>1047</TextId><Text>Arrowhead width</Text></Item>
+  <Item><TextId>1048</TextId><Text>Slope mark text</Text></Item>
+</Element>

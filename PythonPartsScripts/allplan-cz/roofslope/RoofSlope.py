@@ -64,7 +64,6 @@ EVENT_UNLINK_SLAB = 1008
 MIN_MARK_AREA = 1.0e5
 
 NO_OBSTACLE = "-"
-OUTLINE     = "Obrys"
 
 Faces = list[list[tuple[float, float, float]]]
 _cache: dict[str, tuple[Faces, str]] = {}
@@ -131,6 +130,23 @@ class RoofSlope(BaseScriptObject):
             if not owner.IsNull() and owner.IsValid():
                 self._owner_binding_verified = str(owner.GetModelElementUUID()) == str(self.build_ele.PlaneOwnerUuid.value or "")
 
+    def _text(self, text_id: int, fallback: str) -> str:
+        """Get a PythonPart string for the active ALLPLAN language."""
+        try:
+            local_table, _ = self.build_ele.get_string_tables()
+            return local_table.get_string(text_id, fallback)
+        except Exception:
+            return fallback
+
+    def _outline_text(self) -> str:
+        return self._text(2002, "Obrys")
+
+    def _obstacle_text(self, index: int) -> str:
+        return f"{self._text(2003, 'Překážka')} {index}"
+
+    def _drain_text(self, index: int) -> str:
+        return f"{self._text(2004, 'Vpust')} {index}"
+
 
     def _refresh_props(self):
         """ line properties of the preview elements from the "Vzhled náhledu" page """
@@ -176,8 +192,9 @@ class RoofSlope(BaseScriptObject):
 
     def _update_combo(self):
         data  = self._load()
-        names = [NO_OBSTACLE, OUTLINE] + [f"Překážka {i + 1}" for i in range(len(data["obstacles"]))] \
-                                       + [f"Vpust {i + 1}" for i in range(len(data["drains"]))]
+        names = [NO_OBSTACLE, self._outline_text()] \
+              + [self._obstacle_text(i + 1) for i in range(len(data["obstacles"]))] \
+              + [self._drain_text(i + 1) for i in range(len(data["drains"]))]
 
         self.ctrl_util.set_value_list("ActiveObstacle", "|".join(names))
 
@@ -190,7 +207,7 @@ class RoofSlope(BaseScriptObject):
 
         name = self.build_ele.ActiveObstacle.value
 
-        if name.startswith("Vpust "):
+        if name.startswith(f"{self._text(2004, 'Vpust')} "):
             idx = int(name.split()[-1]) - 1
 
             return idx if idx < len(data["drains"]) else -1
@@ -226,10 +243,10 @@ class RoofSlope(BaseScriptObject):
 
         name = self.build_ele.ActiveObstacle.value
 
-        if name == OUTLINE:
+        if name == self._outline_text():
             return -1
 
-        if name.startswith("Překážka "):
+        if name.startswith(f"{self._text(2003, 'Překážka')} "):
             idx = int(name.split()[-1]) - 1
 
             return idx if idx < len(data["obstacles"]) else -2
@@ -341,14 +358,14 @@ class RoofSlope(BaseScriptObject):
         self.step     = "drain"
         self.point_in = PointInteractorResult()
 
-        self.script_object_interactor = PointInteractor(self.point_in, False, "Umístěte vpust (ESC = konec)",
+        self.script_object_interactor = PointInteractor(self.point_in, False, self._text(2005, "Umístěte vpust (ESC = konec)"),
                                                         self._point_preview)
 
     def _start_slab_selection(self):
         self.step = "slab"
         self.slab_in = SingleElementSelectResult()
         self.script_object_interactor = SingleElementSelectInteractor(
-            self.slab_in, [AllplanEleAdapter.Slab_TypeUUID], "Vyberte desku pro převzetí obrysu")
+            self.slab_in, [AllplanEleAdapter.Slab_TypeUUID], self._text(2006, "Vyberte desku pro převzetí obrysu"))
         if self.script_object_interactor.start_input(self.coord_in) == StartFunctionResult.PRE_SELECTED_ELEMENTS:
             self.start_next_input()
             self._begin()
@@ -365,7 +382,7 @@ class RoofSlope(BaseScriptObject):
                     imported = True
                 except (ValueError, RuntimeError) as err:
                     _log(traceback.format_exc())
-                    AllplanUtil.ShowMessageBox(f"Desku nelze převzít.\n{err}", AllplanUtil.MB_OK)
+                    AllplanUtil.ShowMessageBox(f"{self._text(2007, 'Desku nelze převzít.')}\n{err}", AllplanUtil.MB_OK)
             self.script_object_interactor = None
             self.step = ""
             if imported:
@@ -374,7 +391,7 @@ class RoofSlope(BaseScriptObject):
                 except Exception as err:                              # pylint: disable=broad-except
                     _log(traceback.format_exc())
                     AllplanUtil.ShowMessageBox(
-                        f"Deska byla převzata, ale úchyty nelze ihned obnovit.\n{err}",
+                        f"{self._text(2008, 'Deska byla převzata, ale úchyty nelze ihned obnovit.')}\n{err}",
                         AllplanUtil.MB_OK)
                 if self.exec_palette_update is not None:
                     try:
@@ -382,7 +399,7 @@ class RoofSlope(BaseScriptObject):
                     except Exception as err:                          # pylint: disable=broad-except
                         _log(traceback.format_exc())
                         AllplanUtil.ShowMessageBox(
-                            f"Deska byla převzata, ale paletu nelze ihned obnovit.\n{err}",
+                            f"{self._text(2009, 'Deska byla převzata, ale paletu nelze ihned obnovit.')}\n{err}",
                             AllplanUtil.MB_OK)
             if not self._load()["outline"]:
                 self._start_outline()
@@ -404,7 +421,7 @@ class RoofSlope(BaseScriptObject):
                 data["obstacles"].append(pts)
                 self._save(data)
 
-                self.build_ele.ActiveObstacle.value = f"Překážka {len(data['obstacles'])}"
+                self.build_ele.ActiveObstacle.value = self._obstacle_text(len(data["obstacles"]))
 
             self.script_object_interactor = None
             self.step = ""
@@ -435,7 +452,7 @@ class RoofSlope(BaseScriptObject):
                     data["obstacles"].append(pts)
                     self._save(data)
 
-                    self.build_ele.ActiveObstacle.value = f"Překážka {len(data['obstacles'])}"
+                    self.build_ele.ActiveObstacle.value = self._obstacle_text(len(data["obstacles"]))
 
             self.step = ""
             self.script_object_interactor = None
@@ -457,8 +474,7 @@ class RoofSlope(BaseScriptObject):
             if (signature is not None and signature != self._plane_prompt_baseline
                     and self._geometry_inputs(data) != self._plane_input_baseline):
                 answer = AllplanUtil.ShowMessageBox(
-                    "3D geometrie střechy se změnila. Vytvořit novou horní vztažnou plochu "
-                    "jako podklad pro výměnu v modelu rovin? Předchozí přiřazená lokální plocha se smaže.",
+                    self._text(2011, "3D geometrie střechy se změnila. Vytvořit novou horní vztažnou plochu jako podklad pro výměnu v modelu rovin? Předchozí přiřazená lokální plocha se smaže."),
                     AllplanUtil.MB_YESNO)
                 if answer == AllplanUtil.IDYES:
                     self._publish_reference_plane(data, faces)
@@ -513,11 +529,11 @@ class RoofSlope(BaseScriptObject):
 
         elif event_id in (EVENT_CALCULATE, EVENT_PUBLISH_PLANE):
             allow_compute = event_id == EVENT_CALCULATE or self.build_ele.AutoCalculate.value
-            faces, msg = self._solve(data, allow_compute) if len(data["outline"]) >= 3 else ([], "Zadejte obrys střechy.")
+            faces, msg = self._solve(data, allow_compute) if len(data["outline"]) >= 3 else ([], self._text(2010, "Zadejte obrys střechy."))
             if faces and event_id == EVENT_PUBLISH_PLANE:
                 self._publish_reference_plane(data, faces)
             elif not faces:
-                action = "Vztažnou plochu nelze vytvořit." if event_id == EVENT_PUBLISH_PLANE else "Spády nelze vypočítat."
+                action = self._text(2012, "Vztažnou plochu nelze vytvořit.") if event_id == EVENT_PUBLISH_PLANE else self._text(2013, "Spády nelze vypočítat.")
                 AllplanUtil.ShowMessageBox(
                     f"{action}\n{msg or 'Nejprve použijte tlačítko Vypočítat spády.'}",
                     AllplanUtil.MB_OK)
@@ -559,17 +575,17 @@ class RoofSlope(BaseScriptObject):
 
     def _slab_geometry(self, slab: AllplanEleAdapter.BaseElementAdapter):
         if SOLVER_ERROR:
-            raise RuntimeError("Chybí knihovny: " + SOLVER_ERROR)
+            raise RuntimeError(self._text(2014, "Chybí knihovny: ") + SOLVER_ERROR)
         if slab.IsNull() or not slab.IsValid():
-            raise ValueError("Vybraná deska není dostupná.")
+            raise ValueError(self._text(2015, "Vybraná deska není dostupná."))
 
         body = slab.GetModelGeometry()
         if not isinstance(body, AllplanGeo.Polyhedron3D):
-            raise ValueError("Geometrii této desky nelze převzít jako přímkové těleso.")
+            raise ValueError(self._text(2016, "Geometrii této desky nelze převzít jako přímkové těleso."))
         body = AllplanGeo.Transform(body, self._inverse_placement(self._placement_matrix()))
         vertices = body.GetVertices()
         if not vertices:
-            raise ValueError("Deska nemá platnou 3D geometrii.")
+            raise ValueError(self._text(2017, "Deska nemá platnou 3D geometrii."))
         z_bottom = min(point.Z for point in vertices)
         tolerance = 1e-5
         bottom_faces = []
@@ -580,7 +596,7 @@ class RoofSlope(BaseScriptObject):
             for edge in edges:
                 err, start, end = body.GetEdgeVertices(edge)
                 if err != AllplanGeo.eGeometryErrorCode.eOK:
-                    raise ValueError("Nelze načíst hrany desky.")
+                    raise ValueError(self._text(2018, "Nelze načíst hrany desky."))
                 if abs(start.Z - z_bottom) > tolerance or abs(end.Z - z_bottom) > tolerance:
                     on_bottom = False
                     break
@@ -589,15 +605,15 @@ class RoofSlope(BaseScriptObject):
                 bottom_faces.append(segments)
 
         if len(bottom_faces) != 1:
-            raise ValueError("Deska musí mít jednu vodorovnou spodní plochu.")
+            raise ValueError(self._text(2019, "Deska musí mít jednu vodorovnou spodní plochu."))
         polygons, cuts, dangles, invalid = polygonize_full(bottom_faces[0])
         parts = list(polygons.geoms)
         if not parts or not cuts.is_empty or not dangles.is_empty or not invalid.is_empty:
-            raise ValueError("Obrys nebo otvory desky netvoří uzavřené polygony.")
+            raise ValueError(self._text(2020, "Obrys nebo otvory desky netvoří uzavřené polygony."))
         roof = max(parts, key=lambda part: Polygon(part.exterior).area)
         if not roof.is_valid or len(parts) != len(roof.interiors) + 1 or \
                 any(part.interiors for part in parts if part is not roof):
-            raise ValueError("Obrys nebo otvory desky obsahují nepodporované vnořené či oddělené části.")
+            raise ValueError(self._text(2021, "Obrys nebo otvory desky obsahují nepodporované vnořené či oddělené části."))
 
         outline = [list(point) for point in list(roof.exterior.coords)[:-1]]
         obstacles = [[list(point) for point in list(ring.coords)[:-1]] for ring in roof.interiors]
@@ -671,7 +687,7 @@ class RoofSlope(BaseScriptObject):
         except (ValueError, RuntimeError) as err:
             _log(traceback.format_exc())
             AllplanUtil.ShowMessageBox(
-                f"Propojenou desku nelze aktualizovat.\n{err}\nDosavadní obrys a překážky zůstávají zachovány.",
+                f"{self._text(2022, 'Propojenou desku nelze aktualizovat.')}\n{err}\n{self._text(2023, 'Dosavadní obrys a překážky zůstávají zachovány.')}",
                 AllplanUtil.MB_OK)
 
     def _drain_rects(self, data: dict) -> list[list[list[float]]]:
@@ -731,16 +747,16 @@ class RoofSlope(BaseScriptObject):
         zs    = [zall[i] for i in keep]
 
         if len(rects) < len(data["drains"]):
-            msg = "Některé vpusti jsou mimo plochu nebo v překážce"
+            msg = self._text(2024, "Některé vpusti jsou mimo plochu nebo v překážce")
         else:
             msg = ""
 
         if not rects:
-            return [], msg or "Vložte vpust"
+            return [], msg or self._text(2025, "Vložte vpust")
 
         angle = self.build_ele.DrainAngle.value
         bar = AllplanUtil.ProgressBar()
-        started = bar.StartProgressbar(100, "Výpočet spádů střechy", False, True)
+        started = bar.StartProgressbar(100, self._text(2026, "Výpočet spádů střechy"), False, True)
         if not started:
             _log("Výpočet spádů: ukazatel průběhu se nepodařilo otevřít.")
 
@@ -792,7 +808,7 @@ class RoofSlope(BaseScriptObject):
             self._replace_reference_plane(data, faces)
         except Exception as err:                                    # pylint: disable=broad-except
             _log(traceback.format_exc())
-            AllplanUtil.ShowMessageBox(f"Vztažnou plochu nelze vytvořit.\n{err}", AllplanUtil.MB_OK)
+            AllplanUtil.ShowMessageBox(f"{self._text(2027, 'Vztažnou plochu nelze vytvořit.')}\n{err}", AllplanUtil.MB_OK)
         else:
             self._plane_prompt_baseline = self._geometry_signature(data, faces)
             self._plane_input_baseline = self._geometry_inputs(data)
@@ -977,7 +993,7 @@ class RoofSlope(BaseScriptObject):
                 for i, x, y, *_ in slope_marks:
                     z = self._face_height(faces[i], x, y) if i < len(faces) else self._handle_elevation(data)
                     hdl.append(self._handle(f"MK_{i}", x, y, "HandleDummy",
-                                             "Značka sklonu: tažením přesunout", False, z=z))
+                                             self._text(2031, "Značka sklonu: tažením přesunout"), False, z=z))
 
         if not mdl:
             self._last_result = CreateElementResult()
@@ -991,7 +1007,7 @@ class RoofSlope(BaseScriptObject):
         placement_point = None if self.modification_ele_list.is_modification_element() else AllplanGeo.Point3D()
 
         self._last_result = CreateElementResult(
-            pyp.create_pythonpart(self.build_ele, type_uuid=TYPE_UUID, type_display_name="Spádování střechy"),
+            pyp.create_pythonpart(self.build_ele, type_uuid=TYPE_UUID, type_display_name=self._text(1001, "Spádování střechy")),
             handles=hdl, placement_point=placement_point,
             uuid_parameter_name="PlaneOwnerUuid" if not self.modification_ele_list.is_modification_element()
                                 or self._owner_binding_verified else "")
@@ -1228,7 +1244,7 @@ class RoofSlope(BaseScriptObject):
         z = self._handle_elevation(data)
         for i, d in enumerate(data["drains"]):
             hdl.append(self._handle(f"DR_{i}", d[0], d[1], "HandleDummy",
-                                    "Vpust: tažením přesunout, Shift+klik smaže", True,
+                                    self._text(2032, "Vpust: tažením přesunout, Shift+klik smaže"), True,
                                     z=self._drain_params(d)[2]))
 
         if "slab_ref" in data:
@@ -1240,19 +1256,19 @@ class RoofSlope(BaseScriptObject):
                 pnt  = poly.centroid if poly.contains(poly.centroid) else poly.representative_point()
 
                 hdl.append(self._handle(f"OC_{k}", pnt.x, pnt.y, "HandleDummy",
-                                        "Překážka: tažením přesunout, Shift+klik smaže", True, z=z))
+                                        self._text(2033, "Překážka: tažením přesunout, Shift+klik smaže"), True, z=z))
 
         rings = [("OUT", data["outline"])] + [(f"O{k}", o) for k, o in enumerate(data["obstacles"])]
 
         for tag, ring in rings:
             for i, (x, y) in enumerate(ring):
                 hdl.append(self._handle(f"{tag}_V_{i}", x, y, "HandleDummy",
-                                        "Vrchol: táhnout, Shift+klik smaže", True, z=z))
+                                        self._text(2034, "Vrchol: táhnout, Shift+klik smaže"), True, z=z))
 
                 nx, ny = ring[(i + 1) % len(ring)]
 
                 hdl.append(self._handle(f"{tag}_E_{i}", (x + nx) / 2, (y + ny) / 2, "HandleDummy",
-                                        "Hrana: tažením zalomí hranu", False, z=z))
+                                        self._text(2035, "Hrana: tažením zalomí hranu"), False, z=z))
 
 
     def move_handle(self, handle_prop: HandleProperties, input_pnt: AllplanGeo.Point3D):
@@ -1302,7 +1318,7 @@ class RoofSlope(BaseScriptObject):
                 del data["drains"][i]
             else:
                 data["drains"][i] = [input_pnt.X, input_pnt.Y] + list(data["drains"][i][2:])
-                self.build_ele.ActiveObstacle.value = f"Vpust {i + 1}"
+                self.build_ele.ActiveObstacle.value = self._drain_text(i + 1)
                 self._sync_selected_drain()
         else:
             ring = data["outline"] if parts[0] == "OUT" else data["obstacles"][int(parts[0][1:])]

@@ -1,24 +1,81 @@
-# Roof slope
+# Roof slope / Spádování střechy
 
-Roof slope is an experimental PythonPart for ALLPLAN 2027 that designs a flat roof's planar slope toward rectangular drains. It creates a 3D sloped body and slope markers from a roof outline, obstacles, drain positions and elevations. Drain dimensions and elevations can be adjusted individually; all drains share one rotation angle.
+## English
 
-## Installation
+**Roof slope** is an ALLPLAN 2027 PythonPart for creating a flat-roof drainage surface toward square roof drains.
 
-Download `RoofSlope.allep` from the repository's releases and drag it into ALLPLAN. The package installs into the office standard data folder (**STD**). It requires NumPy and Shapely 2.1 or later; the installer installs them according to [`requirements.in`](requirements.in).
+### Features
 
-Find the PythonPart in the library under `allplan-cz\roofslope`. Its palette and messages are currently in Czech.
+- Creates a planar drainage surface with straight valleys, hips and ridges.
+- Supports multiple drains, individual drain sizes and heights, and drain rotation.
+- Avoids unsupported water-retaining regions and lets the roof outline and obstacles be adjusted with handles.
+- Can take over a slab outline and openings and keep the association with the slab.
+- Exposes a reference-plane mode for generating the 3D model surface.
+- Includes English and Czech text for the palette, controls, prompts and custom error messages.
 
-## Usage
+### Installation
 
-1. Open the PythonPart and draw the roof outline, or choose **Převzít desku** (import slab) and select a slab. The slab's outline and openings become the roof outline and obstacles.
-2. For a manually defined roof, use **Přidat překážku** (add obstacle) to draw any obstacles. Use **Nový obrys** (new outline) to replace the outline.
-3. Set the slope percentage, drain dimensions, rotation and Z elevation in the palette. Choose **Vložit vpust** (insert drain), click each drain position and press Esc to finish placing drains. Drains must not overlap and must lie inside the roof area, outside obstacles.
-4. Adjust individual drains using **Aktivní prvek** (active element) and the selected-drain fields. Set **Min. tloušťka u vpusti** (minimum thickness at drain) for the bottom of the sloped body.
-5. With **Automaticky počítat spády** (automatically calculate slopes) enabled, the slope is calculated automatically. Otherwise, click **Vypočítat spády** (calculate slopes). Review the 3D geometry and slope markers.
-6. Optionally, set a reference surface name and click **Vytvořit podklad pro model rovin** (create a basis for the plane model). Finish the PythonPart with Esc.
+1. Download `RoofSlope.allep` from the GitHub release.
+2. Drag and drop the ALLEP file into ALLPLAN.
+3. The package is installed in the ALLPLAN **STD** resources.
+4. NumPy and Shapely are declared in `requirements.in` and are installed by the ALLEP installer.
 
-## Limitations
+The PythonPart appears under `allplan-cz\roofslope`.
 
-- Imported slabs must have a single horizontal bottom face with a supported closed outline and openings. Use **Zrušit vazbu na desku** (unlink slab) to edit the outline and obstacles manually.
-- A linked slab is refreshed when the PythonPart is reopened for editing, not continuously.
-- Creating a replacement reference surface deletes the previous one and creates a new element with a new UUID. Direct links to the old surface are not transferred.
+### Basic usage
+
+1. Start **Roof slope** from the Allplan Library or Actionbar.
+2. Define the roof outline and add drains.
+3. Optionally add obstacles or take over a slab. When a slab association is active, linked outline and opening handles are disabled.
+4. Set slope, drain dimensions, height and minimum thickness.
+5. Use **Calculate slopes** for an on-demand calculation or enable automatic calculation.
+6. Use **Create reference plane model** to create the plane surface for the model.
+
+Linked slab geometry is synchronized when the PythonPart is opened, not continuously while the slab is being edited.
+
+### Limitations
+
+- Replacing a reference plane creates a new ALLPLAN element with a new UUID; previous direct links are not transferred.
+- Slab geometry must provide a usable linear 3D solid with one horizontal bottom face and closed outline/opening polygons.
+- Certain internal ALLPLAN/Python exceptions may remain language-independent.
+
+---
+
+## Čeština
+
+**Spádování střechy** je PythonPart pro ALLPLAN 2027, který vytváří plochu odvodnění ploché střechy ke čtvercovým vpustím.
+
+### Funkce
+
+- Vytváří rovinný spádový povrch s přímými úžlabími, nárožími a hřebeny.
+- Podporuje více vpustí, jejich rozměry, výšky a natočení.
+- Vylučuje nepodložená místa, kde by voda mohla zůstat stát, a umožňuje upravovat obrys i překážky pomocí úchytů.
+- Umí převzít obrys desky a otvory a zachovat vazbu na desku.
+- Nabízí vytvoření vztažné plochy pro model.
+- Obsahuje české i anglické texty palety, ovládacích prvků, výzev a vlastních chybových hlášení.
+
+### Instalace
+
+1. Stáhněte `RoofSlope.allep` z vydání na GitHubu.
+2. Přetáhněte soubor ALLEP do ALLPLANu.
+3. Balíček se nainstaluje do zdrojů ALLPLANu **STD**.
+4. NumPy a Shapely jsou uvedené v `requirements.in` a nainstalují se automaticky instalátorem ALLEP.
+
+PythonPart najdete pod `allplan-cz\roofslope`.
+
+### Základní použití
+
+1. Spusťte **Spádování střechy** z knihovny Allplan nebo Actionbaru.
+2. Zadejte obrys střechy a vložte vpusti.
+3. Volitelně přidejte překážky nebo převezměte desku. Při aktivní vazbě na desku jsou úchyty obrysu a otvorů vypnuté.
+4. Nastavte spád, rozměry vpustí, výšku a minimální tloušťku.
+5. Pro jednorázový výpočet použijte **Vypočítat spády** nebo zapněte automatický výpočet.
+6. Pomocí **Vytvořit podklad pro model rovin** vytvořte 3D vztažnou plochu.
+
+Geometrie navázané desky se synchronizuje při otevření PythonPartu, nikoli průběžně při každé úpravě desky.
+
+### Omezení
+
+- Nahrazení vztažné plochy vytvoří nový prvek ALLPLANu s novým UUID; předchozí přímé vazby se nepřenášejí.
+- Geometrie desky musí být platné lineární 3D těleso s jednou vodorovnou spodní plochou a uzavřeným obrysem a otvory.
+- Některé interní výjimky ALLPLANu nebo Pythonu mohou zůstat jazykově neutrální.

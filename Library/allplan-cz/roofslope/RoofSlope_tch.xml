@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<Element>
+  <StringTable>ALLPLAN PythonParts string table</StringTable>
+  <Item><TextId>1001</TextId><Text>Spádování střechy</Text></Item>
+  <Item><TextId>1010</TextId><Text>Spádování</Text></Item>
+  <Item><TextId>1011</TextId><Text>Automaticky počítat spády</Text></Item>
+  <Item><TextId>1012</TextId><Text>Vypočítat spády</Text></Item>
+  <Item><TextId>1013</TextId><Text>Spád [%]</Text></Item>
+  <Item><TextId>1014</TextId><Text>Šířka vpusti</Text></Item>
+  <Item><TextId>1015</TextId><Text>Délka vpusti</Text></Item>
+  <Item><TextId>1016</TextId><Text>Natočení vpustí</Text></Item>
+  <Item><TextId>1017</TextId><Text>Výška vpusti Z</Text></Item>
+  <Item><TextId>1018</TextId><Text>Min. tloušťka u vpusti</Text></Item>
+  <Item><TextId>1019</TextId><Text>Název vztažné roviny</Text></Item>
+  <Item><TextId>1020</TextId><Text>Vytvořit podklad pro model rovin</Text></Item>
+  <Item><TextId>1021</TextId><Text>Aktivní prvek</Text></Item>
+  <Item><TextId>1022</TextId><Text>Vybraná vpust – šířka</Text></Item>
+  <Item><TextId>1023</TextId><Text>Vybraná vpust – výška</Text></Item>
+  <Item><TextId>1024</TextId><Text>Vybraná vpust – Z</Text></Item>
+  <Item><TextId>1025</TextId><Text>Převzít desku</Text></Item>
+  <Item><TextId>1026</TextId><Text>Zrušit vazbu na desku</Text></Item>
+  <Item><TextId>1027</TextId><Text>Vložit vpust</Text></Item>
+  <Item><TextId>1028</TextId><Text>Nový obrys</Text></Item>
+  <Item><TextId>1029</TextId><Text>Přidat překážku</Text></Item>
+  <Item><TextId>1030</TextId><Text>Smazat překážku</Text></Item>
+  <Item><TextId>1031</TextId><Text>Vzhled náhledu</Text></Item>
+  <Item><TextId>2001</TextId><Text>-</Text></Item>
+  <Item><TextId>2002</TextId><Text>Obrys</Text></Item>
+  <Item><TextId>2003</TextId><Text>Překážka</Text></Item>
+  <Item><TextId>2004</TextId><Text>Vpust</Text></Item>
+  <Item><TextId>2005</TextId><Text>Umístěte vpust (ESC = konec)</Text></Item>
+  <Item><TextId>2006</TextId><Text>Vyberte desku pro převzetí obrysu</Text></Item>
+  <Item><TextId>2007</TextId><Text>Desku nelze převzít.</Text></Item>
+  <Item><TextId>2008</TextId><Text>Deska byla převzata, ale úchyty nelze ihned obnovit.</Text></Item>
+  <Item><TextId>2009</TextId><Text>Deska byla převzata, ale paletu nelze ihned obnovit.</Text></Item>
+  <Item><TextId>2010</TextId><Text>Zadejte obrys střechy.</Text></Item>
+  <Item><TextId>2011</TextId><Text>Vytvořit podklad pro model rovin? Předchozí přiřazená lokální plocha se smaže.</Text></Item>
+  <Item><TextId>2012</TextId><Text>Vztažnou plochu nelze vytvořit.</Text></Item>
+  <Item><TextId>2013</TextId><Text>Spády nelze vypočítat.</Text></Item>
+  <Item><TextId>2014</TextId><Text>Chybí knihovny:</Text></Item>
+  <Item><TextId>2015</TextId><Text>Vybraná deska není dostupná.</Text></Item>
+  <Item><TextId>2016</TextId><Text>Geometrii této desky nelze převzít jako přímkové těleso.</Text></Item>
+  <Item><TextId>2017</TextId><Text>Deska nemá platnou 3D geometrii.</Text></Item>
+  <Item><TextId>2018</TextId><Text>Nelze načíst hrany desky.</Text></Item>
+  <Item><TextId>2019</TextId><Text>Deska musí mít jednu vodorovnou spodní plochu.</Text></Item>
+  <Item><TextId>2020</TextId><Text>Obrys nebo otvory desky netvoří uzavřené polygony.</Text></Item>
+  <Item><TextId>2021</TextId><Text>Obrys nebo otvory desky obsahují nepodporované vnořené či oddělené části.</Text></Item>
+  <Item><TextId>2022</TextId><Text>Propojenou desku nelze aktualizovat.</Text></Item>
+  <Item><TextId>2023</TextId><Text>Dosavadní obrys a překážky zůstávají zachovány.</Text></Item>
+  <Item><TextId>2024</TextId><Text>Některé vpusti jsou mimo plochu nebo v překážce</Text></Item>
+  <Item><TextId>2025</TextId><Text>Vložte vpust</Text></Item>
+  <Item><TextId>2026</TextId><Text>Výpočet spádů střechy</Text></Item>
+  <Item><TextId>2027</TextId><Text>Vztažnou plochu nelze vytvořit.</Text></Item>
+  <Item><TextId>2028</TextId><Text>Předchozí plochu se nepodařilo smazat; nová plocha nebyla vytvořena.</Text></Item>
+  <Item><TextId>2029</TextId><Text>Předchozí plocha byla smazána, ale novou se nepodařilo vytvořit:</Text></Item>
+  <Item><TextId>2030</TextId><Text>Nová plocha vznikla, ale ALLPLAN nepotvrdil její existenci.</Text></Item>
+  <Item><TextId>2031</TextId><Text>Značka sklonu: tažením přesunout</Text></Item>
+  <Item><TextId>2032</TextId><Text>Vpust: tažením přesunout, Shift+klik smaže</Text></Item>
+  <Item><TextId>2033</TextId><Text>Překážka: tažením přesunout, Shift+klik smaže</Text></Item>
+  <Item><TextId>2034</TextId><Text>Vrchol: táhnout, Shift+klik smaže</Text></Item>
+  <Item><TextId>2035</TextId><Text>Hrana: tažením zalomí hranu</Text></Item>
+  <Item><TextId>1032</TextId><Text>Obrys – tloušťka</Text></Item>
+  <Item><TextId>1033</TextId><Text>Obrys – typ čáry</Text></Item>
+  <Item><TextId>1034</TextId><Text>Obrys – barva</Text></Item>
+  <Item><TextId>1035</TextId><Text>Překážky – tloušťka</Text></Item>
+  <Item><TextId>1036</TextId><Text>Překážky – typ čáry</Text></Item>
+  <Item><TextId>1037</TextId><Text>Překážky – barva</Text></Item>
+  <Item><TextId>1038</TextId><Text>Aktivní prvek – tloušťka</Text></Item>
+  <Item><TextId>1039</TextId><Text>Aktivní prvek – typ čáry</Text></Item>
+  <Item><TextId>1040</TextId><Text>Aktivní prvek – barva</Text></Item>
+  <Item><TextId>1041</TextId><Text>Vpusti – tloušťka</Text></Item>
+  <Item><TextId>1042</TextId><Text>Vpusti – typ čáry</Text></Item>
+  <Item><TextId>1043</TextId><Text>Vpusti – barva</Text></Item>
+  <Item><TextId>1044</TextId><Text>Šipka značky sklonu</Text></Item>
+  <Item><TextId>1045</TextId><Text>Délka šipky</Text></Item>
+  <Item><TextId>1046</TextId><Text>Délka hrotu</Text></Item>
+  <Item><TextId>1047</TextId><Text>Šířka hrotu</Text></Item>
+  <Item><TextId>1048</TextId><Text>Text značky sklonu</Text></Item>
+</Element>
